@@ -44,8 +44,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           <a class='back' href='./index.html'>Back</a>
         </p>
         <p>
-          The lens description comes from the calibration stored in the video's metadata, which
-          uses the <code>omnidirectional</code> lens model. The video stores a separate view for
+          This sample uses the <code>polynomial</code> lens model with coefficients fitted to
+          the calibration stored in the video's metadata. The video stores a separate view for
           each eye, so the layer is created with the <code>stereo</code> layout. If the browser
           can't show the two views separately, both eyes see the primary view.
         </p>
@@ -62,21 +62,22 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
       const VIDEO_URL = 'https://oculus-mp4.s3.amazonaws.com/mvhevc_fisheye_3840_72fps_sdr_b3-no-pyramid_light_avg75M_max100M.mov';
 
-      // The lens calibration stored in the video's metadata. It uses the
-      // unified omnidirectional camera model and covers a hemisphere. The
-      // file stores the optical center as 1919.5 / 3840, measured from the
+      // A polynomial fit to the video's lens calibration over a hemisphere.
+      // The file stores the optical center as 1919.5 / 3840, measured from the
       // center of the first pixel; the layer measures from the corner of the
       // image, which puts it at 0.5.
       const FISHEYE_LENS = {
-        model: 'omnidirectional',
+        model: 'polynomial',
         fieldOfView: Math.PI,
         focalX: 0.77377667,
         focalY: 0.77377667,
         centerX: 0.5,
         centerY: 0.5,
-        xi: 1.43165243,
-        radialDistortion: [-0.22331916, 0.14325818],
-        tangentialDistortion: [0, 0],
+        // Coefficients for theta^1 through theta^11, with theta in radians.
+        coefficients: [
+          0.411244154, 0, 0.000474192173, 0, -0.0004089665599, 0,
+          0.0000403450249, 0, 0.00005868666631, 0, -0.00001439431344,
+        ],
       };
 
       // How long it takes the visible field of view to open up, in ms.
