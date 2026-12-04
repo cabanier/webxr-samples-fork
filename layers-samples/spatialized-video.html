@@ -28,27 +28,27 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <link rel='icon' type='image/png' sizes='32x32' href='../favicon-32x32.png'>
     <link rel='icon' type='image/png' sizes='96x96' href='../favicon-96x96.png'>
     <link rel='stylesheet' href='../css/common.css'>
-    <title>Spatialized Video</title>
+    <title>Synthetic Stereo Video</title>
   </head>
   <body>
     <header style='max-width: 800px;'>
       <details open>
-        <summary>Spatialized Video</summary>
+        <summary>Synthetic Stereo Video</summary>
         <p>
           This sample plays four 2D videos back to back in a quad media layer, restarting after the
-          last one. When <b>Spatialize</b> is checked, each layer is created with
-          <code>spatialize: true</code>, which asks the browser to show the video in stereo using depth
-          estimated from its frames. Changing the setting takes effect at the next video. Pull the
-          trigger to skip to the next video.
+          last one. When <b>Allow Synthetic Stereo</b> is checked, each layer is created with
+          <code>allowSyntheticStereo: true</code>, which asks the browser to show the video in stereo
+          using depth estimated from its frames. Changing the setting takes effect at the next video.
+          Pull the trigger to skip to the next video.
           <a class='back' href='./index.html'>Back</a>
         </p>
         <p>
-          <code>spatialize</code> is only a hint: the browser may ignore it, and the page can't tell
-          whether a video is being spatialized. Because it can only be set when a layer is created, the
-          sample creates a new media layer for each video, which also lets the layer match the video's
-          aspect ratio.
+          <code>allowSyntheticStereo</code> is only a hint: the browser may ignore it, and the page
+          can't tell whether synthetic stereo is being applied. Because it can only be set when a
+          layer is created, the sample creates a new media layer for each video, which also lets the
+          layer match the video's aspect ratio.
         </p>
-        <label><input type='checkbox' id='spatialize' checked> Spatialize</label>
+        <label><input type='checkbox' id='allowSyntheticStereo' checked> Allow Synthetic Stereo</label>
         <p id='status' role='status'>Loading video...</p>
       </details>
     </header>
@@ -74,7 +74,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       const VIDEO_POSITION = { x: 0, y: 0, z: -2.5 };
 
       const statusElement = document.getElementById('status');
-      const spatializeCheckbox = document.getElementById('spatialize');
+      const allowSyntheticStereoCheckbox = document.getElementById('allowSyntheticStereo');
       let videoStatus = 'Loading video...';
       let xrStatus = '';
 
@@ -129,7 +129,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           if (xrSession) {
             showVideoLayer();
             videoStatus = `Video ${videoIndex + 1} of ${VIDEO_URLS.length}` +
-                          `${spatializeCheckbox.checked ? ' (spatialize requested)' : ''}.`;
+                          `${allowSyntheticStereoCheckbox.checked ? ' (synthetic stereo requested)' : ''}.`;
           } else {
             videoStatus = 'Video ready.';
           }
@@ -237,7 +237,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       }
 
       // Replaces the video layer with one for the current video. A new layer
-      // is needed because spatialize can only be set when a layer is created,
+      // is needed because allowSyntheticStereo can only be set at creation,
       // and so that the layer matches the video's aspect ratio.
       function showVideoLayer() {
         const aspectRatio = video.videoWidth / video.videoHeight;
@@ -253,7 +253,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           height: width / aspectRatio,
           // Ask the browser to show the 2D video in stereo. The browser may
           // ignore this, and the page can't tell whether it did.
-          spatialize: spatializeCheckbox.checked,
+          allowSyntheticStereo: allowSyntheticStereoCheckbox.checked,
         });
 
         // Layers are composited back to front. The projection layer is
